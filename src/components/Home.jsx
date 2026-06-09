@@ -1,5 +1,5 @@
 import ChooseUs from '../pages/ChooseUs';
-import GrowthCTA from '../pages/GrowthCTA';
+import GrowthCTA from '../pages/GrowthCta';
 import HeroSection from '../pages/HeroSection'
 import Methodology from '../pages/Methodology';
 import Solutions from '../pages/Solutions';
