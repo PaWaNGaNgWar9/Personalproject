@@ -2,15 +2,12 @@ import { motion } from "framer-motion";
 
 function ChooseUs() {
   const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 50,
-    },
+    hidden: { opacity: 0, y: 50 },
     visible: (i) => ({
       opacity: 1,
       y: 0,
       transition: {
-        delay: i * 0.15,
+        delay: i * 0.12,
         duration: 0.6,
         ease: "easeOut",
       },
@@ -84,36 +81,22 @@ function ChooseUs() {
   ];
 
   return (
-    <section className="bg-[#112235] w-full py-12 md:py-20">
+    <section className="bg-[#112235] w-full py-14 md:py-24 relative overflow-hidden">
+
+      {/* Background glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
       {/* Badge */}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        transition={{ duration: 1 }}
+        transition={{ duration: 0.8 }}
         viewport={{ once: true }}
         className="flex justify-center"
       >
-        <div
-          className="
-          w-fit
-          border
-          border-cyan-500/30
-          rounded-xl
-          md:rounded-2xl
-          flex
-          items-center
-          px-3
-          py-1
-          md:px-4
-          md:py-2
-          gap-2
-          text-white
-          backdrop-blur-sm
-        "
-        >
-          <span className="bg-green-500 w-2 h-2 md:w-3 md:h-3 rounded-full animate-pulse"></span>
-
-          <span className="text-[10px] md:text-sm font-medium tracking-wide">
+        <div className="w-fit border border-cyan-500/30 rounded-full px-4 py-2 flex items-center gap-2 text-white bg-[#0B1724]/40 backdrop-blur-md">
+          <span className="bg-green-400 w-2.5 h-2.5 rounded-full animate-pulse"></span>
+          <span className="text-xs md:text-sm tracking-widest">
             WHY CLIENTS TRUST US
           </span>
         </div>
@@ -123,24 +106,25 @@ function ChooseUs() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.7 }}
         viewport={{ once: true }}
-        className="mt-8"
+        className="mt-10 text-center px-4"
       >
-        <h1 className="text-center text-3xl md:text-5xl font-bold text-white px-4">
+        <h1 className="text-3xl md:text-5xl font-bold text-white">
           Why Businesses Trust{" "}
           <span className="text-cyan-400">NexoraData LLC</span>
         </h1>
 
-        <p className="text-gray-300 text-center mt-4 px-4 max-w-3xl mx-auto text-sm md:text-lg leading-relaxed">
+        <p className="text-gray-300 mt-4 max-w-3xl mx-auto text-sm md:text-lg">
           Helping businesses grow through accurate data, strategic insights,
           and proven success across international markets.
         </p>
       </motion.div>
 
       {/* Cards */}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 mt-12 md:mt-16">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 mt-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
           {features.map((item, index) => (
             <motion.div
               key={index}
@@ -150,41 +134,49 @@ function ChooseUs() {
               whileInView="visible"
               viewport={{ once: true }}
               whileHover={{
-                y: -8,
-                scale: 1.02,
+                y: -10,
+                scale: 1.03,
               }}
               className="
-                bg-gradient-to-b
-                from-[#18304B]
-                to-[#0D1A2B]
-                border
-                border-cyan-500/20
+                group
+                relative
+                bg-gradient-to-b from-[#18304B] to-[#0D1A2B]
+                border border-cyan-500/20
                 rounded-2xl
                 p-6 md:p-8
                 text-center
-                shadow-lg
-                hover:shadow-cyan-500/20
-                transition-all
-                duration-300
+                transition-all duration-300
+                hover:border-cyan-400/50
+                hover:shadow-[0_0_25px_rgba(34,211,238,0.15)]
               "
             >
-              <div className="text-4xl md:text-5xl mb-4">
+
+              {/* glow hover effect */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 bg-cyan-400/5 rounded-2xl"></div>
+
+              {/* Icon */}
+              <div className="text-4xl md:text-5xl mb-4 relative z-10">
                 {item.icon}
               </div>
 
-              <h3 className="text-3xl md:text-4xl font-bold text-cyan-400">
+              {/* Value */}
+              <h3 className="text-3xl md:text-4xl font-bold text-cyan-400 relative z-10">
                 {item.value}
               </h3>
 
-              <h4 className="text-white text-lg md:text-xl font-semibold mt-3">
+              {/* Title */}
+              <h4 className="text-white text-lg md:text-xl font-semibold mt-3 relative z-10">
                 {item.title}
               </h4>
 
-              <p className="text-gray-400 text-sm md:text-base mt-4 leading-relaxed">
+              {/* Description */}
+              <p className="text-gray-400 text-sm md:text-base mt-4 leading-relaxed relative z-10">
                 {item.description}
               </p>
+
             </motion.div>
           ))}
+
         </div>
       </div>
     </section>

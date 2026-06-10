@@ -4,6 +4,8 @@ import Home from "../components/Home";
 import About from "../components/About"
 import Contact from '../components/Contact'
 import Account from  '../components/Account'
+import MailingList from '../components/MailingList'
+import Events from '../components/Events'
 function AppRoutes() {
   return (
     <Routes>
@@ -12,6 +14,8 @@ function AppRoutes() {
       <Route path="/about" element={<About/>}/>
        <Route path="/contact" element={<Contact/>}/>
         <Route path="/account" element={<Account/>}/>
+        <Route path="/mailinglist" element={<MailingList/>}/>
+        <Route path="/events" element={<Events/>}/>
     </Routes>
   );
 }

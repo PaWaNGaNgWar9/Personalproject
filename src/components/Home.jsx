@@ -1,6 +1,6 @@
-import ChooseUs from '../pages/ChooseUs';
 import GrowthCTA from '../pages/GrowthCta';
 import HeroSection from '../pages/HeroSection'
+import ClientTrustUs from '../pages/ClientTrustUs'
 import Methodology from '../pages/Methodology';
 import Solutions from '../pages/Solutions';
 import TrustedBy from '../pages/TrustedBy';
@@ -9,7 +9,7 @@ function Home(){
     return(
        <div>
         <HeroSection/>
-        <ChooseUs/>
+        <ClientTrustUs/>
        <Solutions/>
           <Methodology/>
         <GrowthCTA/>
